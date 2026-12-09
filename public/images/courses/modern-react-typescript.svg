@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225" role="img" aria-label="REACT + TS course artwork">
+  <defs>
+    <linearGradient id="bg-modern-react-typescript" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1138"/>
+      <stop offset="100%" stop-color="#5624D0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#bg-modern-react-typescript)"/>
+  <circle cx="360" cy="28" r="70" fill="#61DAFB" opacity="0.12"/>
+  <circle cx="32" cy="200" r="65" fill="#FFFFFF" opacity="0.06"/>
+  
+      <ellipse cx="295" cy="112" rx="62" ry="22" transform="rotate(30 295 112)" stroke="#61DAFB" stroke-width="3" fill="none"/>
+      <ellipse cx="295" cy="112" rx="62" ry="22" transform="rotate(-30 295 112)" stroke="#61DAFB" stroke-width="3" fill="none"/>
+      <ellipse cx="295" cy="112" rx="62" ry="22" transform="rotate(90 295 112)" stroke="#9D55FF" stroke-width="3" fill="none"/>
+      <circle cx="295" cy="112" r="10" fill="#61DAFB"/>
+      <rect x="44" y="48" width="146" height="128" rx="12" fill="#130E26" stroke="#61DAFB" stroke-width="2"/>
+      <rect x="60" y="66" width="54" height="32" rx="6" fill="#3178C6"/>
+      <text x="73" y="88" fill="#FFFFFF" font-family="sans-serif" font-weight="bold" font-size="18">TS</text>
+      <rect x="60" y="112" width="110" height="10" rx="4" fill="#C5B9DC"/>
+      <rect x="60" y="132" width="84" height="10" rx="4" fill="#9D55FF"/>
+      <rect x="60" y="152" width="96" height="10" rx="4" fill="#4ADE80"/>
+    
+  <rect x="0" y="192" width="400" height="33" fill="rgba(16,13,32,0.78)"/>
+  <text x="20" y="213" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="1">REACT + TS</text>
+  <text x="380" y="213" text-anchor="end" fill="#C5B9DC" font-family="system-ui, sans-serif" font-weight="600" font-size="11">HOOKS • TYPES • ARCHITECTURE</text>
+</svg>

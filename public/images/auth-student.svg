@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+    <rect width="480" height="300" rx="18" fill="rgba(16,13,32,0.45)" stroke="rgba(197,185,220,0.28)" stroke-width="1.5"/>
+    <circle cx="110" cy="80" r="46" fill="#783BFA" opacity="0.25"/>
+    <circle cx="390" cy="210" r="56" fill="#38BDF8" opacity="0.18"/>
+    <!-- Student silhouette with laptop -->
+    <circle cx="240" cy="94" r="32" fill="#FDE68A"/>
+    <path d="M180 198 C180 148 300 148 300 198 Z" fill="#9D55FF"/>
+    <rect x="154" y="180" width="172" height="92" rx="10" fill="#100D20" stroke="#C5B9DC" stroke-width="2.5"/>
+    <circle cx="240" cy="226" r="14" fill="#783BFA"/>
+    <polygon points="236,219 236,233 248,226" fill="#FFFFFF"/>
+    <!-- Floating educational cards -->
+    <rect x="30" y="110" width="106" height="44" rx="10" fill="#211B39" stroke="#4ADE80" stroke-width="1.5"/>
+    <text x="83" y="137" text-anchor="middle" fill="#86EFAC" font-family="system-ui, sans-serif" font-weight="700" font-size="12">WCAG 2.2 AA</text>
+    <rect x="344" y="54" width="106" height="44" rx="10" fill="#211B39" stroke="#FBBF24" stroke-width="1.5"/>
+    <text x="397" y="81" text-anchor="middle" fill="#FDE68A" font-family="system-ui, sans-serif" font-weight="700" font-size="12">Certificates</text>
+    <rect x="344" y="150" width="106" height="44" rx="10" fill="#211B39" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="397" y="177" text-anchor="middle" fill="#7DD3FC" font-family="system-ui, sans-serif" font-weight="700" font-size="12">HD Video + Text</text>
+  </svg>

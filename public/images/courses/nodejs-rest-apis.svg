@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225" role="img" aria-label="NODE & APIS course artwork">
+  <defs>
+    <linearGradient id="bg-nodejs-rest-apis" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142420"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#bg-nodejs-rest-apis)"/>
+  <circle cx="360" cy="28" r="70" fill="#4ADE80" opacity="0.12"/>
+  <circle cx="32" cy="200" r="65" fill="#FFFFFF" opacity="0.06"/>
+  
+      <rect x="44" y="44" width="312" height="136" rx="12" fill="#0D1916" stroke="#4ADE80" stroke-width="2"/>
+      <rect x="64" y="66" width="84" height="28" rx="6" fill="#16A34A"/>
+      <text x="80" y="85" fill="#FFFFFF" font-family="monospace" font-weight="bold" font-size="13">POST</text>
+      <text x="162" y="85" fill="#FFFFFF" font-family="monospace" font-size="14">/api/v1/enroll</text>
+      <rect x="64" y="108" width="84" height="28" rx="6" fill="#783BFA"/>
+      <text x="86" y="127" fill="#FFFFFF" font-family="monospace" font-weight="bold" font-size="13">JWT</text>
+      <text x="162" y="127" fill="#4ADE80" font-family="monospace" font-size="14">200 OK Verified</text>
+    
+  <rect x="0" y="192" width="400" height="33" fill="rgba(16,13,32,0.78)"/>
+  <text x="20" y="213" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="1">NODE & APIS</text>
+  <text x="380" y="213" text-anchor="end" fill="#C5B9DC" font-family="system-ui, sans-serif" font-weight="600" font-size="11">EXPRESS • REST • JWT SECURITY</text>
+</svg>

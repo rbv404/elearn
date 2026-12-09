@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225" role="img" aria-label="SQL & DBMS course artwork">
+  <defs>
+    <linearGradient id="bg-database-management" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#152238"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#bg-database-management)"/>
+  <circle cx="360" cy="28" r="70" fill="#22D3EE" opacity="0.12"/>
+  <circle cx="32" cy="200" r="65" fill="#FFFFFF" opacity="0.06"/>
+  
+      <ellipse cx="120" cy="70" rx="56" ry="18" fill="#22D3EE"/>
+      <path d="M64 70 v76 a56 18 0 0 0 112 0 v-76" fill="#0E7490" stroke="#22D3EE" stroke-width="2"/>
+      <ellipse cx="120" cy="108" rx="56" ry="16" fill="none" stroke="#A5F3FC" stroke-width="2"/>
+      <rect x="206" y="54" width="150" height="114" rx="10" fill="#101A2D" stroke="#22D3EE" stroke-width="2"/>
+      <text x="220" y="82" fill="#22D3EE" font-family="monospace" font-weight="bold" font-size="13">SELECT *</text>
+      <text x="220" y="106" fill="#FFFFFF" font-family="monospace" font-size="13">FROM courses</text>
+      <text x="220" y="130" fill="#4ADE80" font-family="monospace" font-size="13">JOIN modules;</text>
+    
+  <rect x="0" y="192" width="400" height="33" fill="rgba(16,13,32,0.78)"/>
+  <text x="20" y="213" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="1">SQL & DBMS</text>
+  <text x="380" y="213" text-anchor="end" fill="#C5B9DC" font-family="system-ui, sans-serif" font-weight="600" font-size="11">POSTGRESQL • MONGODB • INDEXES</text>
+</svg>

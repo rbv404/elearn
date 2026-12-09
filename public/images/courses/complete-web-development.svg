@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225" role="img" aria-label="WEB DEV course artwork">
+  <defs>
+    <linearGradient id="bg-complete-web-development" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#231347"/>
+      <stop offset="100%" stop-color="#783BFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#bg-complete-web-development)"/>
+  <circle cx="360" cy="28" r="70" fill="#38BDF8" opacity="0.12"/>
+  <circle cx="32" cy="200" r="65" fill="#FFFFFF" opacity="0.06"/>
+  
+      <rect x="40" y="38" width="240" height="146" rx="12" fill="#130E26" stroke="#9D55FF" stroke-width="2"/>
+      <circle cx="62" cy="56" r="5" fill="#F87171"/>
+      <circle cx="78" cy="56" r="5" fill="#FBBF24"/>
+      <circle cx="94" cy="56" r="5" fill="#4ADE80"/>
+      <rect x="58" y="76" width="90" height="12" rx="4" fill="#783BFA"/>
+      <rect x="58" y="98" width="145" height="10" rx="4" fill="#38BDF8" opacity="0.8"/>
+      <rect x="58" y="118" width="120" height="10" rx="4" fill="#C5B9DC" opacity="0.6"/>
+      <rect x="58" y="138" width="175" height="28" rx="6" fill="#2A1F52" stroke="#38BDF8" stroke-width="1.5"/>
+      <text x="72" y="157" fill="#FFFFFF" font-family="monospace" font-size="13">&lt;LearnAble /&gt;</text>
+      <circle cx="330" cy="112" r="44" fill="#783BFA" opacity="0.25"/>
+      <path d="M312 100 L296 112 L312 124 M348 100 L364 112 L348 124 M336 92 L324 132" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    
+  <rect x="0" y="192" width="400" height="33" fill="rgba(16,13,32,0.78)"/>
+  <text x="20" y="213" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="1">WEB DEV</text>
+  <text x="380" y="213" text-anchor="end" fill="#C5B9DC" font-family="system-ui, sans-serif" font-weight="600" font-size="11">HTML • CSS • JS • FULL STACK</text>
+</svg>
