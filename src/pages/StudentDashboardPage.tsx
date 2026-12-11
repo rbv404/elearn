@@ -103,9 +103,9 @@ export const StudentDashboardPage: React.FC = () => {
       <div
         className="card-box"
         style={{
-          background: 'linear-gradient(135deg, #19142f 0%, #2d1b5e 100%)',
+          background: 'var(--bg-dark-hero)',
           color: '#ffffff',
-          borderColor: '#534685',
+          borderColor: 'var(--border-subtle)',
           marginBottom: '2rem',
           display: 'flex',
           flexWrap: 'wrap',
@@ -138,7 +138,7 @@ export const StudentDashboardPage: React.FC = () => {
             <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.7rem' }}>
               Welcome back, {currentUser?.name || 'Guest Learner'}
             </h1>
-            <p style={{ margin: '0.2rem 0 0', color: '#c5b9dc', fontSize: '0.9rem' }}>
+            <p style={{ margin: '0.2rem 0 0', color: '#d1d7dc', fontSize: '0.9rem' }}>
               {currentUser?.role || 'Sign in to sync your courses, streaks, and certificates'}
             </p>
           </div>
@@ -159,7 +159,7 @@ export const StudentDashboardPage: React.FC = () => {
       {/* Key Metrics */}
       <div className="grid-4" style={{ marginBottom: '2rem' }}>
         {[
-          { label: 'Enrolled Courses', value: enrolledCourses.length, sub: `${inProgressCourses.length} in progress`, icon: <BookOpen size={19} color="#9d55ff" /> },
+          { label: 'Enrolled Courses', value: enrolledCourses.length, sub: `${inProgressCourses.length} in progress`, icon: <BookOpen size={19} color="var(--brand-primary)" /> },
           { label: 'Completed Courses', value: completedCourses.length, sub: `${avgCompletion}% avg completion`, icon: <CheckCircle2 size={19} color="#4ade80" /> },
           { label: 'Learning Hours', value: `${totalLearningHours}h`, sub: `${totalCompletedLessons} lessons done`, icon: <Clock size={19} color="#38bdf8" /> },
           { label: 'Learning Streak', value: `${studyPlanner.streakDays} Days`, sub: `Goal: ${studyPlanner.dailyGoalMinutes} min/day`, icon: <Flame size={19} color="#fbbf24" /> },

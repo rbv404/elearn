@@ -159,37 +159,37 @@ export const AuthPage: React.FC = () => {
 
   return (
     <div className="auth-split-shell">
-      {/* LEFT SECTION — Dark Purple Split-Screen Showcase */}
+      {/* LEFT SECTION — Real Student Photography Split-Screen Showcase */}
       <section className="auth-left-panel" aria-label="LearnAble platform highlights">
-        <div>
-          <Link to="/" className="brand-logo" style={{ color: '#ffffff', marginBottom: '2rem' }}>
+        {!settings.lowBandwidthMode && (
+          <img
+            src="/images/auth-student.jpg"
+            alt="Students learning software development together at a workstation"
+            className="auth-left-photo"
+          />
+        )}
+        <div className="auth-left-scrim" aria-hidden="true" />
+
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <Link to="/" className="brand-logo" style={{ color: '#ffffff', marginBottom: '2.25rem' }}>
             <span className="brand-mark" aria-hidden="true">L</span>
             <span>LearnAble</span>
           </Link>
 
           <h1
             style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(2rem, 3.5vw, 2.75rem)',
+              fontFamily: 'var(--font-serif)',
+              fontSize: 'clamp(1.95rem, 3.2vw, 2.65rem)',
               margin: '0 0 0.65rem',
               lineHeight: 1.15,
+              color: '#ffffff',
             }}
           >
             Learn Without Limits
           </h1>
-          <p style={{ fontSize: '1.1rem', color: '#e6dff5', margin: '0 0 1.75rem', maxWidth: 460 }}>
-            Quality education should be accessible to everyone.
+          <p style={{ fontSize: '1.05rem', color: '#d1d7dc', margin: '0 0 2rem', maxWidth: 450, lineHeight: 1.55 }}>
+            Quality education should be accessible to everyone—engineered with WCAG 2.2 AA readability, curated lectures, and verified credentials.
           </p>
-
-          {!settings.lowBandwidthMode && (
-            <div style={{ marginBottom: '1.75rem', maxWidth: 460 }}>
-              <img
-                src="/images/auth-student.svg"
-                alt="Illustration of a student learning on a laptop surrounded by video, certificate, and accessibility badges"
-                style={{ width: '100%', borderRadius: '14px' }}
-              />
-            </div>
-          )}
 
           {/* 5 Highlighted Pillars */}
           <ul
@@ -198,25 +198,25 @@ export const AuthPage: React.FC = () => {
               padding: 0,
               margin: 0,
               display: 'grid',
-              gap: '0.7rem',
-              fontSize: '0.95rem',
+              gap: '0.75rem',
+              fontSize: '0.94rem',
             }}
           >
             {[
-              { icon: <BookOpen size={17} color="#fbbf24" />, text: '1. Expert-Led Courses' },
+              { icon: <BookOpen size={17} color="#f3ca8c" />, text: '1. Expert-Led Courses' },
               { icon: <Accessibility size={17} color="#4ade80" />, text: '2. Fully Accessible Learning' },
-              { icon: <Award size={17} color="#fbbf24" />, text: '3. Certificates on Completion' },
+              { icon: <Award size={17} color="#f3ca8c" />, text: '3. Certificates on Completion' },
               { icon: <Layers size={17} color="#7dd3fc" />, text: '4. Multiple Learning Formats' },
-              { icon: <Globe size={17} color="#e879f9" />, text: '5. Learn Anytime, Anywhere' },
+              { icon: <Globe size={17} color="#c084fc" />, text: '5. Learn Anytime, Anywhere' },
             ].map((item) => (
-              <li key={item.text} style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', fontWeight: 600 }}>
+              <li key={item.text} style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', fontWeight: 600, color: '#f7f9fa' }}>
                 <span
                   aria-hidden="true"
                   style={{
                     width: 32,
                     height: 32,
-                    borderRadius: '8px',
-                    background: 'rgba(16, 13, 32, 0.5)',
+                    borderRadius: '4px',
+                    background: 'rgba(255, 255, 255, 0.12)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -230,7 +230,7 @@ export const AuthPage: React.FC = () => {
           </ul>
         </div>
 
-        <div style={{ marginTop: '2rem', fontSize: '0.82rem', color: '#c5b9dc' }}>
+        <div style={{ position: 'relative', zIndex: 2, marginTop: '2rem', fontSize: '0.82rem', color: '#d1d7dc' }}>
           <ShieldCheck size={15} style={{ display: 'inline', marginRight: 5 }} aria-hidden="true" />
           WCAG 2.2 AA Accessible Authentication • Persistent Local Demo Storage
         </div>

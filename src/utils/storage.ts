@@ -13,7 +13,7 @@ import {
 } from '../types/lms';
 
 const STORAGE_KEY = 'learnable_lms_state_v2';
-const A11Y_STORAGE_KEY = 'learnable_a11y_settings_v2';
+const A11Y_STORAGE_KEY = 'learnable_a11y_settings_v3';
 
 export interface PersistedUserData {
   enrollments: Record<string, CourseProgress>;
@@ -40,7 +40,7 @@ export interface PersistedAppState {
 }
 
 export const DEFAULT_ACCESSIBILITY_SETTINGS: AccessibilitySettings = {
-  theme: 'dark',
+  theme: 'light',
   fontScale: 100,
   lineSpacing: 'normal',
   dyslexiaFont: false,

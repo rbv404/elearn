@@ -4,24 +4,12 @@ import {
   Accessibility,
   ArrowRight,
   Award,
-  BookOpen,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Cloud,
-  Code2,
-  Coffee,
-  Cpu,
-  Database,
   Headphones,
-  Megaphone,
-  MessageCircle,
-  Network,
-  Palette,
   PlayCircle,
   Search,
-  Shield,
-  Sparkles,
-  Terminal,
   Youtube,
 } from 'lucide-react';
 import { CourseCard } from '../components/common/CourseCard';
@@ -29,40 +17,60 @@ import { StarRating } from '../components/common/StarRating';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { useApp } from '../context/AppContext';
 import { getAllLessonsForCourse } from '../data/courses';
-import { EXPLORE_CATEGORIES } from '../data/plansAndPaths';
+import { EXPLORE_CATEGORIES, SUBSCRIPTION_PLANS } from '../data/plansAndPaths';
+import { CourseCategory } from '../types/lms';
 
 const HERO_SLIDES = [
   {
     id: 'slide-1',
-    badge: 'Inclusive Online Academy',
-    heading: 'Learn Without Limits',
-    description: 'Discover thousands of learning opportunities across engineering, AI, design, and accessibility.',
-    image: '/images/hero-1.svg',
-    alt: 'Student learning platform interface showing accessible video player and certificates',
+    eyebrow: 'Accessible Online Learning',
+    heading: 'Skills that move you forward',
+    description:
+      'Build real skills in web engineering, Python, AI, and design with structured lessons, curated YouTube lectures, searchable transcripts, and verified certificates.',
+    image: '/images/hero-banner.jpg',
+    alt: 'Students smiling while collaborating together on laptops in a sunny university library',
     ctaLabel: 'Explore Courses',
     ctaTo: '/courses',
   },
   {
     id: 'slide-2',
-    badge: 'Career & Tech Mastery',
-    heading: 'Upgrade Your Skills',
-    description: 'Learn programming, AI, design and technology with hands-on projects and structured modules.',
-    image: '/images/hero-2.svg',
-    alt: 'Visual dashboard illustrating programming, AI, and design career learning tracks',
+    eyebrow: 'Career & Tech Mastery',
+    heading: 'Upgrade your technical edge',
+    description:
+      'Follow expert-curated roadmaps across programming, cloud, security, and UI/UX with quizzes and personal lesson notes.',
+    image: '/images/auth-student.jpg',
+    alt: 'Software learners working side by side at a coding workstation with monitors',
     ctaLabel: 'Browse Learning Paths',
     ctaTo: '/paths',
   },
   {
     id: 'slide-3',
-    badge: 'WCAG 2.2 AA First',
-    heading: 'Learning for Everyone',
-    description: 'An inclusive learning experience designed around your needs—dark mode, transcripts, captions, and audio summaries.',
-    image: '/images/hero-3.svg',
-    alt: 'Accessible learning suite showing high contrast, font scaling, and screen-reader support',
+    eyebrow: 'WCAG 2.2 AA Standards',
+    heading: 'Education designed for everyone',
+    description:
+      'Switch effortlessly between Light, Dark, High-Contrast, or Dyslexia-Friendly modes with keyboard controls and screen-reader support.',
+    image: '/images/instructor-hero.jpg',
+    alt: 'Educator smiling beside a studio microphone and laptop while recording an accessible online course',
     ctaLabel: 'Open Accessibility Centre',
     ctaTo: '/accessibility',
   },
 ];
+
+const CATEGORY_IMAGES: Record<CourseCategory, string> = {
+  'Web Development': '/images/courses/web-dev.jpg',
+  'Java Programming': '/images/courses/java.jpg',
+  'Python Programming': '/images/courses/python-ds.jpg',
+  'Data Structures and Algorithms': '/images/courses/dsa.jpg',
+  'Artificial Intelligence': '/images/courses/ai.jpg',
+  'Machine Learning': '/images/courses/ml.jpg',
+  'Database Management': '/images/courses/dbms.jpg',
+  'Cyber Security': '/images/courses/cyber.jpg',
+  'Cloud Computing': '/images/courses/cloud.jpg',
+  'UI/UX Design': '/images/courses/ux-figma.jpg',
+  'Digital Marketing': '/images/courses/marketing.jpg',
+  'Communication Skills': '/images/courses/communication.jpg',
+  'Accessibility & Inclusive Design': '/images/courses/accessibility.jpg',
+};
 
 type CourseCollectionKey =
   | 'trending'
@@ -75,32 +83,13 @@ type CourseCollectionKey =
 
 const COLLECTION_TABS: Array<{ id: CourseCollectionKey; label: string }> = [
   { id: 'trending', label: 'Trending Courses' },
-  { id: 'popular', label: 'Most Popular Courses' },
-  { id: 'top-rated', label: 'Top-Rated Courses' },
-  { id: 'recommended', label: 'Recommended For You' },
-  { id: 'recent', label: 'Recently Added Courses' },
-  { id: 'beginner', label: 'Beginner-Friendly Courses' },
-  { id: 'premium', label: 'Premium Courses' },
+  { id: 'popular', label: 'Most Popular' },
+  { id: 'top-rated', label: 'Top-Rated' },
+  { id: 'recommended', label: 'Recommended' },
+  { id: 'recent', label: 'Recently Added' },
+  { id: 'beginner', label: 'Beginner-Friendly' },
+  { id: 'premium', label: 'Premium' },
 ];
-
-function renderCategoryIcon(iconKey: string) {
-  const props = { size: 22, color: 'var(--brand-vibrant)', 'aria-hidden': true as const };
-  switch (iconKey) {
-    case 'code': return <Code2 {...props} />;
-    case 'coffee': return <Coffee {...props} />;
-    case 'terminal': return <Terminal {...props} />;
-    case 'network': return <Network {...props} />;
-    case 'cpu': return <Cpu {...props} />;
-    case 'sparkles': return <Sparkles {...props} />;
-    case 'database': return <Database {...props} />;
-    case 'shield': return <Shield {...props} />;
-    case 'cloud': return <Cloud {...props} />;
-    case 'palette': return <Palette {...props} />;
-    case 'megaphone': return <Megaphone {...props} />;
-    case 'message': return <MessageCircle {...props} />;
-    default: return <BookOpen {...props} />;
-  }
-}
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
@@ -109,7 +98,7 @@ export const HomePage: React.FC = () => {
 
   const [slideIndex, setSlideIndex] = useState(0);
   const [heroSearch, setHeroSearch] = useState('');
-  const [activeCollection, setActiveCollection] = useState<CourseCollectionKey>('trending');
+  const [activeCollection, setActiveCollection] = useState<CourseCollectionKey>('popular');
 
   const activeSlide = HERO_SLIDES[slideIndex];
 
@@ -118,16 +107,31 @@ export const HomePage: React.FC = () => {
     [courses, enrollments]
   );
 
+  const popularCourses = useMemo(
+    () => [...courses].sort((a, b) => b.studentsEnrolled - a.studentsEnrolled).slice(0, 8),
+    [courses]
+  );
+
+  const topRatedCourses = useMemo(
+    () => [...courses].sort((a, b) => b.rating - a.rating).slice(0, 6),
+    [courses]
+  );
+
+  const recommendedCourses = useMemo(
+    () => courses.filter((c) => !enrollments[c.id]).slice(0, 6),
+    [courses, enrollments]
+  );
+
   const collectionCourses = useMemo(() => {
     switch (activeCollection) {
       case 'trending':
         return courses.filter((c) => c.isTrending || c.isBestseller);
       case 'popular':
-        return [...courses].sort((a, b) => b.studentsEnrolled - a.studentsEnrolled).slice(0, 8);
+        return popularCourses;
       case 'top-rated':
-        return [...courses].sort((a, b) => b.rating - a.rating).slice(0, 8);
+        return topRatedCourses;
       case 'recommended':
-        return courses.filter((c) => !enrollments[c.id]).slice(0, 8);
+        return recommendedCourses;
       case 'recent':
         return courses.filter((c) => c.isNew || c.lastUpdated.includes('December'));
       case 'beginner':
@@ -137,7 +141,7 @@ export const HomePage: React.FC = () => {
       default:
         return courses;
     }
-  }, [activeCollection, courses, enrollments]);
+  }, [activeCollection, courses, popularCourses, topRatedCourses, recommendedCourses]);
 
   const topInstructors = useMemo(() => {
     const map = new Map<string, (typeof courses)[number]['instructor']>();
@@ -161,42 +165,69 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="page-shell">
-      {/* A. Promotional Hero Carousel */}
+      {/* A. Commercial Marketplace Hero Banner */}
       <section className="hero-banner" aria-labelledby="home-hero-heading">
         <div className="container">
-          <div className="hero-grid">
-            <div>
-              <span className="badge badge-brand" style={{ marginBottom: '0.9rem' }}>
-                <Sparkles size={13} aria-hidden="true" />
-                {activeSlide.badge}
+          <div className="hero-stage">
+            <div className="hero-copy-box">
+              <span
+                style={{
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  color: 'var(--brand-primary)',
+                  marginBottom: '0.55rem',
+                }}
+              >
+                {activeSlide.eyebrow}
               </span>
 
               <h1
                 id="home-hero-heading"
                 style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(2rem, 4vw, 3.05rem)',
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: 'clamp(1.95rem, 3.3vw, 2.75rem)',
                   lineHeight: 1.12,
-                  margin: '0 0 0.85rem',
+                  margin: '0 0 0.8rem',
+                  color: 'var(--text-primary)',
                 }}
               >
                 {activeSlide.heading}
               </h1>
 
-              <p style={{ fontSize: '1.08rem', color: '#e6dff5', maxWidth: 560, margin: '0 0 1.45rem' }}>
+              <p
+                style={{
+                  fontSize: '1rem',
+                  color: 'var(--text-secondary)',
+                  margin: '0 0 1.25rem',
+                  lineHeight: 1.55,
+                }}
+              >
                 {activeSlide.description}
               </p>
 
               <form
                 onSubmit={handleHeroSearch}
-                style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', maxWidth: 540, marginBottom: '1.35rem' }}
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem',
+                  marginBottom: '1.15rem',
+                }}
                 role="search"
                 aria-label="Hero course search"
               >
-                <div style={{ position: 'relative', flex: '1 1 240px' }}>
+                <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 0 }}>
                   <Search
-                    size={18}
-                    style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: '#a699c6' }}
+                    size={17}
+                    style={{
+                      position: 'absolute',
+                      left: '0.85rem',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      color: 'var(--text-muted)',
+                    }}
                     aria-hidden="true"
                   />
                   <input
@@ -205,45 +236,45 @@ export const HomePage: React.FC = () => {
                     value={heroSearch}
                     onChange={(e) => setHeroSearch(e.target.value)}
                     aria-label="Search courses on LearnAble"
-                    style={{
-                      width: '100%',
-                      height: 48,
-                      borderRadius: '8px',
-                      border: '1px solid #534685',
-                      padding: '0 1rem 0 2.65rem',
-                      background: '#19142f',
-                      color: '#ffffff',
-                    }}
+                    className="field-input"
+                    style={{ paddingLeft: '2.5rem', height: 46 }}
                   />
                 </div>
-                <button type="submit" className="btn btn-primary btn-lg">
-                  Search
+                <button type="submit" className="btn btn-primary" style={{ height: 46 }}>
+                  Search Courses
                 </button>
               </form>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem', marginBottom: '1.35rem' }}>
-                <Link to={activeSlide.ctaTo} className="btn btn-primary">
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: '0.65rem',
+                  marginBottom: '1.25rem',
+                }}
+              >
+                <Link to={activeSlide.ctaTo} className="btn btn-primary btn-sm">
                   {activeSlide.ctaLabel}
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
-                <button type="button" className="btn btn-secondary" onClick={openDrawer}>
-                  <Accessibility size={16} aria-hidden="true" />
-                  Accessibility Suite
+                <button type="button" className="btn btn-secondary btn-sm" onClick={openDrawer}>
+                  <Accessibility size={15} aria-hidden="true" />
+                  Accessibility Centre
                 </button>
               </div>
 
-              {/* Carousel Prev / Next & Dots */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   className="icon-btn"
-                  style={{ border: '1px solid rgba(197,185,220,0.35)', color: '#ffffff' }}
+                  style={{ border: '1px solid var(--border-subtle)', width: 34, height: 34 }}
                   aria-label="Previous promotional banner"
                   onClick={() => setSlideIndex((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
                 >
-                  <ChevronLeft size={18} />
+                  <ChevronLeft size={16} />
                 </button>
-                <div style={{ display: 'flex', gap: '0.45rem' }} role="group" aria-label="Banner slides">
+                <div style={{ display: 'flex', gap: '0.4rem' }} role="group" aria-label="Banner slides">
                   {HERO_SLIDES.map((s, idx) => (
                     <button
                       key={s.id}
@@ -252,12 +283,12 @@ export const HomePage: React.FC = () => {
                       aria-current={idx === slideIndex}
                       onClick={() => setSlideIndex(idx)}
                       style={{
-                        width: idx === slideIndex ? 28 : 10,
-                        height: 10,
+                        width: idx === slideIndex ? 24 : 9,
+                        height: 9,
                         borderRadius: '999px',
                         border: 'none',
                         cursor: 'pointer',
-                        background: idx === slideIndex ? '#9d55ff' : 'rgba(255,255,255,0.35)',
+                        background: idx === slideIndex ? 'var(--brand-primary)' : 'var(--border-subtle)',
                       }}
                     />
                   ))}
@@ -265,24 +296,24 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   className="icon-btn"
-                  style={{ border: '1px solid rgba(197,185,220,0.35)', color: '#ffffff' }}
+                  style={{ border: '1px solid var(--border-subtle)', width: 34, height: 34 }}
                   aria-label="Next promotional banner"
                   onClick={() => setSlideIndex((i) => (i + 1) % HERO_SLIDES.length)}
                 >
-                  <ChevronRight size={18} />
+                  <ChevronRight size={16} />
                 </button>
-                <span style={{ fontSize: '0.82rem', color: '#c5b9dc', marginLeft: '0.35rem' }}>
-                  {courses.length} Courses • {totalLessonsCount} YouTube Lessons
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                  {courses.length} Courses · {totalLessonsCount} Curated Video Lectures
                 </span>
               </div>
             </div>
 
             {!settings.lowBandwidthMode && (
-              <div className="decorative-media">
+              <div className="hero-media-box decorative-media">
                 <img
                   src={activeSlide.image}
                   alt={activeSlide.alt}
-                  style={{ width: '100%', borderRadius: '18px', boxShadow: 'var(--shadow-lg)' }}
+                  className="hero-media-img"
                 />
               </div>
             )}
@@ -290,87 +321,168 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Continue Learning Bar (Logged In Students) */}
+      {/* B. Trusted Learning Showcase (Demonstration Only) */}
+      <section
+        style={{
+          background: 'var(--bg-subtle)',
+          borderTop: '1px solid var(--border-subtle)',
+          borderBottom: '1px solid var(--border-subtle)',
+          paddingBlock: '1.35rem',
+        }}
+        aria-label="Demonstration learning organizations"
+      >
+        <div className="container" style={{ textAlign: 'center' }}>
+          <p
+            style={{
+              margin: '0 0 0.85rem',
+              fontSize: '0.84rem',
+              color: 'var(--text-muted)',
+              fontWeight: 600,
+            }}
+          >
+            Designed around curriculum practices modeled on showcase partners (Demonstration Data)
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: '2.25rem',
+              color: 'var(--text-muted)',
+              fontWeight: 700,
+              fontSize: '0.96rem',
+            }}
+          >
+            <span>OpenEdu Lab (Demo)</span>
+            <span>AccessTech Alliance (Demo)</span>
+            <span>CodeBridge Campus (Demo)</span>
+            <span>InclusiveUX Guild (Demo)</span>
+            <span>CloudFoundry Uni (Demo)</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Continue Learning Bar (Logged In Students with Enrolments) */}
       {enrolledCourses.length > 0 && (
-        <section
-          style={{ background: 'var(--bg-subtle)', borderBottom: '1px solid var(--border-subtle)', padding: '2rem 0' }}
-          aria-labelledby="continue-learning-heading"
-        >
-          <div className="container">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <h2 id="continue-learning-heading" style={{ margin: 0, fontSize: '1.35rem', fontFamily: 'var(--font-display)' }}>
-                Let&apos;s start learning, {currentUser?.name.split(' ')[0]}
-              </h2>
-              <div style={{ display: 'flex', gap: '1rem' }}>
-                <Link to="/dashboard" style={{ color: 'var(--brand-vibrant)', fontWeight: 700 }}>
-                  Student Dashboard →
-                </Link>
-                <Link to="/my-learning" style={{ color: 'var(--brand-vibrant)', fontWeight: 700 }}>
-                  My Learning →
-                </Link>
-              </div>
+        <section className="container" style={{ paddingTop: '2.25rem' }} aria-labelledby="continue-learning-heading">
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: '1rem',
+              flexWrap: 'wrap',
+              gap: '0.5rem',
+            }}
+          >
+            <h2 id="continue-learning-heading" style={{ margin: 0, fontSize: '1.4rem', fontFamily: 'var(--font-display)' }}>
+              Let&apos;s start learning, {currentUser?.name.split(' ')[0]}
+            </h2>
+            <div style={{ display: 'flex', gap: '1rem', fontSize: '0.88rem' }}>
+              <Link to="/dashboard" style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>
+                Student Dashboard →
+              </Link>
+              <Link to="/my-learning" style={{ color: 'var(--brand-primary)', fontWeight: 700 }}>
+                My Learning →
+              </Link>
             </div>
+          </div>
 
-            <div className="grid-2">
-              {enrolledCourses.slice(0, 2).map((course) => {
-                const progress = getCourseProgressPercent(course.id);
-                const lastLessonId = enrollments[course.id]?.lastLessonId;
-                const lessons = getAllLessonsForCourse(course);
-                const resumeLesson = lessons.find((l) => l.id === lastLessonId) || lessons[0];
+          <div className="grid-2">
+            {enrolledCourses.slice(0, 2).map((course) => {
+              const progress = getCourseProgressPercent(course.id);
+              const lastLessonId = enrollments[course.id]?.lastLessonId;
+              const lessons = getAllLessonsForCourse(course);
+              const resumeLesson = lessons.find((l) => l.id === lastLessonId) || lessons[0];
 
-                return (
-                  <div
-                    key={course.id}
-                    className="card-box"
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}
-                  >
-                    <div style={{ flex: '1 1 240px' }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--brand-vibrant)', textTransform: 'uppercase' }}>
-                        {course.category}
-                      </div>
-                      <h3 style={{ margin: '0.2rem 0 0.3rem', fontSize: '1.05rem' }}>{course.title}</h3>
-                      <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginBottom: '0.55rem' }}>
-                        Up next: <strong>{resumeLesson?.title}</strong>
-                      </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                        <div className="progress-track" style={{ flex: 1 }}>
-                          <div
-                            className={`progress-fill ${progress === 100 ? 'progress-fill-complete' : ''}`}
-                            style={{ width: `${progress}%` }}
-                          />
-                        </div>
-                        <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>{progress}%</span>
-                      </div>
+              return (
+                <div
+                  key={course.id}
+                  className="card-box"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '1rem',
+                    padding: '0.85rem',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  {!settings.lowBandwidthMode && (
+                    <img
+                      src={course.thumbnailUrl}
+                      alt={`${course.title} preview`}
+                      loading="lazy"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = '/images/fallback-course.jpg';
+                      }}
+                      style={{
+                        width: 112,
+                        height: 68,
+                        objectFit: 'cover',
+                        borderRadius: '4px',
+                        flexShrink: 0,
+                      }}
+                    />
+                  )}
+                  <div style={{ flex: '1 1 200px' }}>
+                    <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--brand-primary)', textTransform: 'uppercase' }}>
+                      {course.category}
                     </div>
-
-                    <Link
-                      to={`/learn/${course.slug}${resumeLesson ? `/lesson/${resumeLesson.id}` : ''}`}
-                      className="btn btn-primary"
-                    >
-                      <PlayCircle size={17} aria-hidden="true" />
-                      {progress === 100 ? 'Review' : 'Resume'}
-                    </Link>
+                    <h3 style={{ margin: '0.15rem 0 0.2rem', fontSize: '0.96rem' }}>{course.title}</h3>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.45rem' }}>
+                      Next: {resumeLesson?.title}
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                      <div className="progress-track" style={{ flex: 1 }}>
+                        <div
+                          className={`progress-fill ${progress === 100 ? 'progress-fill-complete' : ''}`}
+                          style={{ width: `${progress}%` }}
+                        />
+                      </div>
+                      <span style={{ fontSize: '0.78rem', fontWeight: 700 }}>{progress}%</span>
+                    </div>
                   </div>
-                );
-              })}
-            </div>
+
+                  <Link
+                    to={`/learn/${course.slug}${resumeLesson ? `/lesson/${resumeLesson.id}` : ''}`}
+                    className="btn btn-primary btn-sm"
+                  >
+                    <PlayCircle size={15} aria-hidden="true" />
+                    {progress === 100 ? 'Review' : 'Continue'}
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </section>
       )}
 
-      {/* B. Explore 12 Categories */}
+      {/* C. Explore Categories with Photography */}
       <section className="container" style={{ paddingTop: '2.75rem' }} aria-labelledby="explore-categories-heading">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.35rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            marginBottom: '1.2rem',
+            flexWrap: 'wrap',
+            gap: '0.75rem',
+          }}
+        >
           <div>
-            <h2 id="explore-categories-heading" style={{ margin: '0 0 0.3rem', fontFamily: 'var(--font-display)', fontSize: '1.65rem' }}>
-              Explore Categories
+            <h2
+              id="explore-categories-heading"
+              style={{ margin: '0 0 0.25rem', fontFamily: 'var(--font-display)', fontSize: '1.55rem' }}
+            >
+              Top Categories
             </h2>
-            <p style={{ margin: 0, color: 'var(--text-muted)' }}>
-              Pick a specialization across programming, AI, security, design, and professional communication.
+            <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.92rem' }}>
+              Select a domain to browse targeted technical, design, and professional skill courses.
             </p>
           </div>
-          <Link to="/paths" className="btn btn-outline-brand btn-sm">
-            View Structured Learning Paths
+          <Link to="/paths" className="btn btn-secondary btn-sm">
+            Structured Learning Paths
           </Link>
         </div>
 
@@ -379,44 +491,43 @@ export const HomePage: React.FC = () => {
             <Link
               key={cat.name}
               to={`/courses?category=${encodeURIComponent(cat.name)}`}
-              className="card-box"
-              style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', padding: '1rem 1.1rem' }}
+              className="category-photo-card"
             >
-              <span
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: '10px',
-                  background: 'var(--bg-accent-soft)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                {renderCategoryIcon(cat.iconKey)}
-              </span>
+              {!settings.lowBandwidthMode && (
+                <div className="category-thumb-box">
+                  <img
+                    src={CATEGORY_IMAGES[cat.name] || '/images/fallback-course.jpg'}
+                    alt={`${cat.name} category`}
+                    loading="lazy"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = '/images/fallback-course.jpg';
+                    }}
+                  />
+                </div>
+              )}
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>{cat.name}</div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{cat.shortDesc}</div>
+                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+                  {cat.name}
+                </div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>{cat.shortDesc}</div>
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* C. Course Sections (Trending, Popular, Top-Rated, Recommended, Recent, Beginner, Premium) */}
-      <section className="container" style={{ paddingBlock: '3rem' }} aria-labelledby="collections-heading">
-        <div style={{ marginBottom: '1.25rem' }}>
-          <h2 id="collections-heading" style={{ margin: '0 0 0.35rem', fontFamily: 'var(--font-display)', fontSize: '1.75rem' }}>
-            Curated Course Collections
+      {/* D. Popular Courses (Interactive Marketplace Tabs) */}
+      <section className="container" style={{ paddingTop: '3rem' }} aria-labelledby="collections-heading">
+        <div style={{ marginBottom: '1rem' }}>
+          <h2 id="collections-heading" style={{ margin: '0 0 0.25rem', fontFamily: 'var(--font-display)', fontSize: '1.65rem' }}>
+            Learners are viewing
           </h2>
-          <p style={{ margin: 0, color: 'var(--text-muted)' }}>
-            Scroll horizontally or switch collections—every course includes individual YouTube video lessons and WCAG transcripts.
+          <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.92rem' }}>
+            Switch collections or hover any course card to preview details before opening the syllabus.
           </p>
         </div>
 
-        <div className="tabs-bar" role="tablist" aria-label="Course collection sections" style={{ marginBottom: '1.5rem' }}>
+        <div className="tabs-bar" role="tablist" aria-label="Course collection sections" style={{ marginBottom: '1.35rem' }}>
           {COLLECTION_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -431,235 +542,335 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
 
-        <div className="horizontal-carousel" role="region" aria-label="Scrollable course carousel">
+        <div className="horizontal-carousel" role="region" aria-label="Popular and trending courses carousel">
           {collectionCourses.map((course) => (
             <CourseCard key={course.id} course={course} />
           ))}
         </div>
+      </section>
 
-        <div style={{ textAlign: 'center', marginTop: '1.75rem' }}>
-          <Link to="/courses" className="btn btn-secondary btn-lg">
-            Browse All {courses.length} Courses &amp; Filters
-            <ArrowRight size={17} aria-hidden="true" />
+      {/* E. Top-Rated Courses Shelf */}
+      <section className="container" style={{ paddingTop: '2.5rem' }} aria-labelledby="top-rated-heading">
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: '1.1rem',
+            flexWrap: 'wrap',
+            gap: '0.5rem',
+          }}
+        >
+          <h2 id="top-rated-heading" style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.45rem' }}>
+            Top-Rated Courses
+          </h2>
+          <Link to="/courses?sort=rating" style={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.88rem' }}>
+            See all top-rated →
           </Link>
+        </div>
+        <div className="horizontal-carousel" role="region" aria-label="Top-rated courses showcase">
+          {topRatedCourses.map((course) => (
+            <CourseCard key={`top-${course.id}`} course={course} />
+          ))}
         </div>
       </section>
 
-      {/* D1. Why Choose LearnAble + Accessibility Spotlight */}
+      {/* F. Recommended Courses Shelf */}
+      <section className="container" style={{ paddingTop: '2.25rem', paddingBottom: '2.75rem' }} aria-labelledby="recommended-heading">
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: '1.1rem',
+            flexWrap: 'wrap',
+            gap: '0.5rem',
+          }}
+        >
+          <h2 id="recommended-heading" style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.45rem' }}>
+            Recommended for Your Career Goals
+          </h2>
+          <Link to="/courses" style={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '0.88rem' }}>
+            Explore full catalog ({courses.length}) →
+          </Link>
+        </div>
+        <div className="horizontal-carousel" role="region" aria-label="Recommended courses showcase">
+          {recommendedCourses.map((course) => (
+            <CourseCard key={`rec-${course.id}`} course={course} />
+          ))}
+        </div>
+      </section>
+
+      {/* G. Accessible Formats & Standards */}
       <section
-        style={{ background: 'var(--bg-subtle)', paddingBlock: '3rem', borderTop: '1px solid var(--border-subtle)' }}
+        style={{
+          background: 'var(--bg-subtle)',
+          paddingBlock: '2.75rem',
+          borderTop: '1px solid var(--border-subtle)',
+          borderBottom: '1px solid var(--border-subtle)',
+        }}
         aria-labelledby="why-learnable-heading"
       >
         <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
-            <h2 id="why-learnable-heading" style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.6rem' }}>
-              Why Choose LearnAble?
-            </h2>
-            <Link to="/accessibility" className="btn btn-outline-brand btn-sm">
-              Explore Accessibility Features →
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '1rem',
+              marginBottom: '1.35rem',
+            }}
+          >
+            <div>
+              <h2 id="why-learnable-heading" style={{ margin: '0 0 0.25rem', fontFamily: 'var(--font-display)', fontSize: '1.45rem' }}>
+                Built for Accessible, Multi-Format Learning
+              </h2>
+              <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+                WCAG 2.2 AA accessibility controls woven directly into every classroom and dashboard.
+              </p>
+            </div>
+            <Link to="/accessibility" className="btn btn-secondary btn-sm">
+              Open Accessibility Centre →
             </Link>
           </div>
 
           <div className="grid-4">
             {[
               {
-                icon: <Youtube size={24} color="var(--brand-vibrant)" />,
-                title: 'Individual YouTube Lessons',
-                body: 'Every lecture links to its own genuine educational YouTube video with captions and seamless progress tracking.',
+                icon: <Youtube size={22} color="var(--brand-primary)" />,
+                title: 'Individual Video Lectures',
+                body: 'Every lecture links to a curated, distinct educational YouTube video while retaining in-app progress tracking.',
               },
               {
-                icon: <Headphones size={24} color="var(--brand-vibrant)" />,
-                title: 'Transcripts & Audio Summaries',
-                body: 'Read searchable transcripts, download study guides, or listen via built-in Read-Aloud speech synthesis.',
+                icon: <Headphones size={22} color="var(--brand-primary)" />,
+                title: 'Transcripts & Audio Read-Aloud',
+                body: 'Follow timestamped transcripts, read structured lesson summaries, or trigger built-in speech narration.',
               },
               {
-                icon: <Accessibility size={24} color="var(--brand-vibrant)" />,
-                title: 'Dark First + WCAG 2.2 AA',
-                body: 'High-contrast mode, Light mode, dyslexia font, adjustable line spacing, and full keyboard navigation.',
+                icon: <Accessibility size={22} color="var(--brand-primary)" />,
+                title: 'WCAG Display Themes',
+                body: 'Switch seamlessly across Light, Charcoal Dark, High Contrast AAA, and Dyslexia-Friendly typography.',
               },
               {
-                icon: <Award size={24} color="var(--brand-vibrant)" />,
-                title: 'Verified PDF Certificates',
-                body: 'Unlock personalized certificates with unique verification IDs once all required course lessons finish.',
+                icon: <Award size={22} color="var(--brand-primary)" />,
+                title: 'Verified Completion Certificates',
+                body: 'Download printable & verifiable course credentials automatically upon finishing every required module.',
               },
             ].map((item) => (
               <div key={item.title} className="card-box">
-                <div
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: '10px',
-                    background: 'var(--bg-accent-soft)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: '0.8rem',
-                  }}
-                  aria-hidden="true"
-                >
+                <div style={{ marginBottom: '0.65rem' }} aria-hidden="true">
                   {item.icon}
                 </div>
-                <h3 style={{ margin: '0 0 0.45rem', fontSize: '1.05rem' }}>{item.title}</h3>
-                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)' }}>{item.body}</p>
+                <h3 style={{ margin: '0 0 0.35rem', fontSize: '0.98rem' }}>{item.title}</h3>
+                <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)' }}>{item.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* D2. Top Instructors */}
-      <section className="container" style={{ paddingBlock: '3rem' }} aria-labelledby="instructors-heading">
-        <h2 id="instructors-heading" style={{ margin: '0 0 1.35rem', fontFamily: 'var(--font-display)', fontSize: '1.55rem' }}>
-          Top Instructors (Demo Faculty)
-        </h2>
-        <div className="grid-4">
-          {topInstructors.map((inst) => (
-            <div key={inst.name} className="card-box">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                <div
-                  style={{
-                    width: 52,
-                    height: 52,
-                    borderRadius: '50%',
-                    background: inst.avatarColor,
-                    color: '#ffffff',
-                    fontWeight: 800,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
-                  aria-hidden="true"
-                >
-                  {inst.avatarInitials}
-                </div>
+      {/* H. Student Testimonials (With Portraits — Demo Data) */}
+      <section className="container" style={{ paddingTop: '2.75rem' }} aria-labelledby="testimonials-heading">
+        <div style={{ marginBottom: '1.25rem' }}>
+          <h2 id="testimonials-heading" style={{ margin: '0 0 0.25rem', fontFamily: 'var(--font-display)', fontSize: '1.45rem' }}>
+            How learners use LearnAble (Demo Testimonials)
+          </h2>
+          <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+            Sample student feedback profiles illustrating Case Study 3 accessibility workflows.
+          </p>
+        </div>
+
+        <div className="grid-3">
+          {[
+            {
+              name: 'Siddharth Nair (Demo)',
+              role: 'Final-Year CS Undergraduate',
+              avatar: '/images/avatars/student-1.jpg',
+              quote:
+                'Switching between the readable transcript tab and YouTube lectures made revisiting algorithms before exams much faster without losing my module checkmarks.',
+            },
+            {
+              name: 'Nisha Kapoor (Demo)',
+              role: 'Frontend Engineering Intern',
+              avatar: '/images/avatars/student-2.jpg',
+              quote:
+                'Having Large Text, Dyslexia-friendly spacing, and crisp contrast presets across every single course page feels completely natural.',
+            },
+            {
+              name: 'Elena Georgiou (Demo)',
+              role: 'UI/UX Designer',
+              avatar: '/images/avatars/student-3.jpg',
+              quote:
+                'The structured course roadmaps, quick hover previews, and PDF completion certificates look and function like a true commercial academy.',
+            },
+          ].map((t) => (
+            <blockquote key={t.name} className="card-box" style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <StarRating rating={5} />
+              <p style={{ fontSize: '0.89rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.55, flex: 1 }}>
+                &ldquo;{t.quote}&rdquo;
+              </p>
+              <footer style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border-subtle)' }}>
+                {!settings.lowBandwidthMode && (
+                  <img
+                    src={t.avatar}
+                    alt={t.name}
+                    loading="lazy"
+                    style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+                  />
+                )}
                 <div>
-                  <div style={{ fontWeight: 700 }}>{inst.name}</div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{inst.title}</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.86rem' }}>{t.name}</div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>{t.role}</div>
                 </div>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+
+      {/* I. Subscription Plans Preview */}
+      <section className="container" style={{ paddingTop: '2.75rem' }} aria-labelledby="home-plans-heading">
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            marginBottom: '1.25rem',
+            flexWrap: 'wrap',
+            gap: '0.75rem',
+          }}
+        >
+          <div>
+            <h2 id="home-plans-heading" style={{ margin: '0 0 0.25rem', fontFamily: 'var(--font-display)', fontSize: '1.45rem' }}>
+              Accelerate growth with Flexible Plans
+            </h2>
+            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+              Choose individual course purchases or unlimited platform access billed monthly or annually in INR.
+            </p>
+          </div>
+          <Link to="/pricing" className="btn btn-primary btn-sm">
+            Compare All Plans
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="grid-4">
+          {SUBSCRIPTION_PLANS.map((plan) => (
+            <div key={plan.id} className={`pricing-card ${plan.featured ? 'pricing-card-featured' : ''}`}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                <h3 style={{ margin: 0, fontSize: '1.05rem', fontFamily: 'var(--font-display)' }}>{plan.name}</h3>
+                {plan.badge && <span className="badge badge-brand">{plan.badge}</span>}
               </div>
-              <StarRating rating={inst.rating} />
-              <p style={{ margin: '0.6rem 0 0', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>{inst.bio}</p>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>{plan.tagline}</p>
+              <div style={{ fontSize: '1.55rem', fontWeight: 800, fontFamily: 'var(--font-display)' }}>
+                {plan.monthlyInr === 0 ? '₹0' : `₹${plan.monthlyInr.toLocaleString()}`}
+                <span style={{ fontSize: '0.8rem', fontWeight: 500, color: 'var(--text-muted)' }}>/month</span>
+              </div>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.4rem', fontSize: '0.82rem', color: 'var(--text-secondary)', flex: 1 }}>
+                {plan.features.slice(0, 3).map((feat) => (
+                  <li key={feat} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.4rem' }}>
+                    <CheckCircle2 size={14} color="var(--brand-primary)" style={{ marginTop: '0.18rem', flexShrink: 0 }} aria-hidden="true" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/pricing" className={`btn btn-sm ${plan.featured ? 'btn-primary' : 'btn-secondary'}`} style={{ width: '100%' }}>
+                {plan.monthlyInr === 0 ? 'Start Free' : 'Choose Plan'}
+              </Link>
             </div>
           ))}
         </div>
       </section>
 
-      {/* D3. Trusted Learning Partners & Demo Testimonials */}
-      <section
-        style={{ background: 'var(--bg-subtle)', paddingBlock: '3rem', borderTop: '1px solid var(--border-subtle)' }}
-        aria-labelledby="testimonials-heading"
-      >
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-            <span className="badge badge-neutral" style={{ marginBottom: '0.6rem' }}>
-              Demonstration Showcase Partners &amp; Feedback
-            </span>
-            <h2 id="testimonials-heading" style={{ margin: '0 0 0.4rem', fontFamily: 'var(--font-display)', fontSize: '1.55rem' }}>
-              Trusted Learning Partners &amp; Student Stories (Demo Data)
-            </h2>
-            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-              Illustrative showcase organizations and sample student testimonials prepared for Case Study 3.
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
-              gap: '0.9rem',
-              marginBottom: '2.25rem',
-            }}
-          >
-            {[
-              'OpenEdu Lab (Demo)',
-              'AccessTech Alliance (Demo)',
-              'CodeBridge Campus (Demo)',
-              'InclusiveUX Guild (Demo)',
-              'CloudFoundry Uni (Demo)',
-            ].map((partner) => (
-              <div
-                key={partner}
-                className="card-box"
-                style={{ textAlign: 'center', fontWeight: 700, fontSize: '0.9rem', padding: '0.9rem' }}
-              >
-                {partner}
+      {/* Top Instructors Row */}
+      <section className="container" style={{ paddingTop: '2.75rem' }} aria-labelledby="instructors-heading">
+        <h2 id="instructors-heading" style={{ margin: '0 0 1.2rem', fontFamily: 'var(--font-display)', fontSize: '1.45rem' }}>
+          Featured Instructors (Demo Faculty)
+        </h2>
+        <div className="grid-4">
+          {topInstructors.map((inst) => (
+            <div key={inst.name} className="card-box">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.65rem' }}>
+                {!settings.lowBandwidthMode && inst.avatarUrl ? (
+                  <img
+                    src={inst.avatarUrl}
+                    alt={inst.name}
+                    loading="lazy"
+                    style={{ width: 50, height: 50, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: 50,
+                      height: 50,
+                      borderRadius: '50%',
+                      background: inst.avatarColor,
+                      color: '#ffffff',
+                      fontWeight: 800,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                    aria-hidden="true"
+                  >
+                    {inst.avatarInitials}
+                  </div>
+                )}
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>{inst.name}</div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>{inst.title}</div>
+                </div>
               </div>
-            ))}
-          </div>
-
-          <div className="grid-3">
-            {[
-              {
-                name: 'Ananya Sharma (Demo)',
-                role: 'Computer Science Student',
-                quote: 'Switching to High Contrast mode and using searchable video transcripts let me study late into the night without eye strain.',
-              },
-              {
-                name: 'David Morales (Demo)',
-                role: 'Career Switcher',
-                quote: 'Every lesson opening cleanly to a curated YouTube tutorial while keeping my module completion checkboxes in sync made learning effortless.',
-              },
-              {
-                name: 'Rhea Kapoor (Demo)',
-                role: 'UI Engineering Intern',
-                quote: 'Downloading my verified WCAG Masterclass certificate PDF right after finishing the final quiz felt super rewarding.',
-              },
-            ].map((t) => (
-              <blockquote key={t.name} className="card-box" style={{ margin: 0 }}>
-                <StarRating rating={5} />
-                <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: '0.7rem 0' }}>
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <footer style={{ fontWeight: 700, fontSize: '0.85rem' }}>
-                  {t.name} • <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>{t.role}</span>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
+              <StarRating rating={inst.rating} />
+              <p style={{ margin: '0.55rem 0 0', fontSize: '0.83rem', color: 'var(--text-secondary)' }}>{inst.bio}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* D4. Subscription Promotion & Become an Instructor Split CTAs */}
-      <section className="container" style={{ paddingTop: '3rem' }} aria-label="Plans and instructor invitations">
-        <div className="grid-2">
-          <div
-            className="card-box"
-            style={{
-              background: 'linear-gradient(135deg, #1d153b 0%, #371c77 100%)',
-              color: '#ffffff',
-              border: '1px solid #783bfa',
-            }}
-          >
-            <span className="badge badge-bestseller" style={{ marginBottom: '0.75rem' }}>
-              Subscription Plans
-            </span>
-            <h2 style={{ margin: '0 0 0.5rem', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
-              Unlock All Career Paths with Student Plus &amp; Premium
-            </h2>
-            <p style={{ margin: '0 0 1.25rem', color: '#e6dff5', fontSize: '0.94rem' }}>
-              Compare Free, Student Plus, Premium, and Institution plans in INR with monthly or yearly billing.
-            </p>
-            <Link to="/pricing" className="btn btn-primary">
-              View Subscription Plans
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="card-box">
-            <span className="badge badge-a11y" style={{ marginBottom: '0.75rem' }}>
+      {/* J. Become an Instructor Promotional Split */}
+      <section className="container" style={{ paddingTop: '3rem' }} aria-labelledby="become-instructor-heading">
+        <div
+          className="card-box"
+          style={{
+            padding: 0,
+            overflow: 'hidden',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
+            alignItems: 'center',
+          }}
+        >
+          {!settings.lowBandwidthMode && (
+            <div style={{ height: '100%', minHeight: 280 }}>
+              <img
+                src="/images/instructor-hero.jpg"
+                alt="An instructor recording a video lesson with laptop and studio microphone"
+                loading="lazy"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', maxHeight: 340 }}
+              />
+            </div>
+          )}
+          <div style={{ padding: '2.25rem 2.5rem' }}>
+            <span className="badge badge-neutral" style={{ marginBottom: '0.65rem' }}>
               Instructor Studio
             </span>
-            <h2 style={{ margin: '0 0 0.5rem', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
-              Become an Instructor on LearnAble
+            <h2 id="become-instructor-heading" style={{ margin: '0 0 0.6rem', fontFamily: 'var(--font-serif)', fontSize: '1.75rem' }}>
+              Become an instructor
             </h2>
-            <p style={{ margin: '0 0 1.25rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-              Publish accessible courses with custom modules, YouTube lessons, transcripts, and learner analytics.
+            <p style={{ margin: '0 0 1.35rem', color: 'var(--text-secondary)', fontSize: '0.96rem', lineHeight: 1.6 }}>
+              Share structured programming, AI, or design curricula on LearnAble. Add YouTube lectures, written transcripts, resource checklists, and publish courses with built-in accessibility analytics.
             </p>
-            <Link to="/instructor" className="btn btn-secondary">
-              Open Instructor Dashboard
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <Link to="/instructor" className="btn btn-primary">
+                Start Teaching Today
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link to="/about" className="btn btn-secondary">
+                Learn About Our Standards
+              </Link>
+            </div>
           </div>
         </div>
       </section>

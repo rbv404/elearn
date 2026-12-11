@@ -72,6 +72,7 @@ export interface Instructor {
   bio: string;
   avatarInitials: string;
   avatarColor: string;
+  avatarUrl?: string;
   rating: number;
   studentsCount: number;
   coursesCount: number;
@@ -132,6 +133,7 @@ export interface UserAccount {
   roleType: UserRoleType;
   status: 'active' | 'suspended';
   avatarInitials: string;
+  avatarUrl?: string;
   createdAt: string;
 }
 

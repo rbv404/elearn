@@ -39,7 +39,7 @@ describe('LearnAble Upgraded Application Suite', () => {
 
     for (const course of COURSES) {
       expect(course.sections.length).toBeGreaterThanOrEqual(3);
-      expect(course.thumbnailUrl).toMatch(/^\/images\/courses\/.+\.svg$/);
+      expect(course.thumbnailUrl).toMatch(/^\/images\/courses\/.+\.jpg$/);
       expect(seenThumbnails.has(course.thumbnailUrl)).toBe(false);
       seenThumbnails.add(course.thumbnailUrl);
 
@@ -53,22 +53,22 @@ describe('LearnAble Upgraded Application Suite', () => {
     }
   });
 
-  it('defaults to Dark Mode first, toggles Light Mode via navbar, and renders hero carousel + 12 categories', async () => {
+  it('defaults to Light Mode first, toggles Dark Mode via navbar, and renders hero carousel + 12 categories', async () => {
     const user = userEvent.setup();
     renderApp('/');
 
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    expect(screen.getByRole('heading', { name: /learn without limits/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /explore categories/i })).toBeInTheDocument();
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(screen.getByRole('heading', { name: /skills that move you forward/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /top categories/i })).toBeInTheDocument();
 
     // Advance promotional hero carousel
     await user.click(screen.getByRole('button', { name: /next promotional banner/i }));
-    expect(screen.getByRole('heading', { name: /upgrade your skills/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /upgrade your technical edge/i })).toBeInTheDocument();
 
-    // Switch to Light Mode via navbar toggle
-    const themeToggle = screen.getByRole('button', { name: /switch to light mode/i });
+    // Switch to Dark Mode via navbar toggle
+    const themeToggle = screen.getByRole('button', { name: /switch to dark mode/i });
     await user.click(themeToggle);
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
   });
 
   it('supports split-screen registration with accessibility preferences, logout, and sign-in validation', async () => {
@@ -98,7 +98,7 @@ describe('LearnAble Upgraded Application Suite', () => {
     renderApp('/auth');
 
     await user.click(screen.getByRole('button', { name: /maya \(student\)/i }));
-    await user.click(within(screen.getByRole('banner')).getByRole('link', { name: /explore courses/i }));
+    await user.click(within(screen.getByRole('banner')).getByRole('link', { name: /^explore$/i }));
 
     await user.click(screen.getByRole('link', { name: /ui\/ux design systems & figma to production/i }));
     await user.click(screen.getByRole('button', { name: /enroll now — free access/i }));
@@ -140,7 +140,7 @@ describe('LearnAble Upgraded Application Suite', () => {
     expect(screen.getByText(/subscription confirmed/i)).toBeInTheDocument();
 
     // Feedback submission
-    await user.click(screen.getByRole('link', { name: /^feedback$/i }));
+    await user.click(screen.getByRole('link', { name: /contact us & feedback/i }));
     await user.type(screen.getByLabelText(/subject \/ summary/i), 'Improve caption font contrast');
     await user.type(screen.getByLabelText(/detailed feedback/i), 'Add subtle dark backdrop on captions.');
     await user.click(screen.getByRole('button', { name: /submit feedback/i }));
@@ -159,12 +159,12 @@ describe('LearnAble Upgraded Application Suite', () => {
     expect(screen.getByRole('heading', { name: /platform administration/i })).toBeInTheDocument();
 
     // Open Instructor Studio and create a new course
-    await user.click(screen.getByRole('link', { name: /become an instructor/i }));
+    await user.click(within(screen.getByRole('banner')).getByRole('link', { name: /teach on learnable/i }));
     await user.type(screen.getByLabelText(/course title/i), 'Accessible Flutter UI');
     await user.type(screen.getByLabelText(/first lesson title/i), 'Screen Reader Semantics in Mobile');
     await user.click(screen.getByRole('button', { name: /publish course to catalogue/i }));
 
-    await user.click(within(screen.getByRole('banner')).getByRole('link', { name: /explore courses/i }));
+    await user.click(within(screen.getByRole('banner')).getByRole('link', { name: /^explore$/i }));
     expect(screen.getByRole('link', { name: /accessible flutter ui/i })).toBeInTheDocument();
   });
 

@@ -243,14 +243,14 @@ export const CoursePlayerPage: React.FC = () => {
               <span className="desktop-only">{sidebarOpen ? 'Hide Sidebar' : 'Modules'}</span>
             </button>
 
-            <Link to={`/course/${course.slug}`} className="btn btn-sm btn-ghost" style={{ color: '#c5b9dc' }}>
+            <Link to={`/course/${course.slug}`} className="btn btn-sm btn-ghost" style={{ color: '#d1d7dc' }}>
               <ArrowLeft size={15} aria-hidden="true" />
               Course Page
             </Link>
 
             <div style={{ minWidth: 0 }}>
               <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>{course.title}</div>
-              <div style={{ fontSize: '0.78rem', color: '#c5b9dc' }}>
+              <div style={{ fontSize: '0.78rem', color: '#d1d7dc' }}>
                 Lesson {activeIndex + 1} of {allLessons.length}: {activeLesson.title}
               </div>
             </div>
@@ -412,9 +412,9 @@ export const CoursePlayerPage: React.FC = () => {
         {/* MAIN LEARNING STAGE */}
         <div className="player-main-stage">
           {!enrolled && !activeLesson.isFreePreview ? (
-            <div style={{ padding: '4rem 1.5rem', textAlign: 'center', background: '#140f28', color: '#ffffff' }}>
+            <div style={{ padding: '4rem 1.5rem', textAlign: 'center', background: '#141517', color: '#ffffff' }}>
               <h2 style={{ margin: '0 0 0.6rem' }}>Enroll to unlock full access to this lesson</h2>
-              <p style={{ margin: '0 0 1.25rem', color: '#c5b9dc' }}>
+              <p style={{ margin: '0 0 1.25rem', color: '#d1d7dc' }}>
                 Enroll in <strong>{course.title}</strong> to access all {allLessons.length} individual YouTube lessons, notes, quizzes, and certificates.
               </p>
               <button type="button" className="btn btn-primary btn-lg" onClick={() => enrollCourse(course.id)}>
@@ -433,10 +433,10 @@ export const CoursePlayerPage: React.FC = () => {
               onOpenTranscript={() => setActiveTab('transcript')}
             />
           ) : (
-            <div style={{ padding: '3.5rem 1.5rem', textAlign: 'center', background: '#140f28', color: '#ffffff' }}>
-              <VideoOff size={38} color="#fbbf24" style={{ margin: '0 auto 0.75rem' }} aria-hidden="true" />
+            <div style={{ padding: '3.5rem 1.5rem', textAlign: 'center', background: '#141517', color: '#ffffff' }}>
+              <VideoOff size={38} color="#f3ca8c" style={{ margin: '0 auto 0.75rem' }} aria-hidden="true" />
               <h2 style={{ margin: '0 0 0.4rem' }}>Video coming soon</h2>
-              <p style={{ margin: 0, color: '#c5b9dc' }}>
+              <p style={{ margin: 0, color: '#d1d7dc' }}>
                 This newly added lesson video link is pending. Use the written summary, transcript, and study resources below, then mark complete!
               </p>
             </div>

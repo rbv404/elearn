@@ -1139,9 +1139,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             payload.sections.flatMap((s) => s.lessons).reduce((m, l) => m + l.durationMinutes, 0) / 60
           ).toFixed(1)
         ) || 1.0,
-        thumbnailUrl: payload.thumbnailUrl || '/images/fallback-course.svg',
-        thumbnailAccent: '#783BFA',
-        thumbnailSecondary: '#19142F',
+        thumbnailUrl: payload.thumbnailUrl || '/images/fallback-course.jpg',
+        thumbnailAccent: '#6D28D2',
+        thumbnailSecondary: '#1C1D1F',
         accessibilityFeatures: ['Closed Captions', 'Full Transcript', 'Keyboard Friendly'],
         whatYouWillLearn: [
           `Master core concepts in ${payload.title}`,
@@ -1153,7 +1153,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           title: currentUser.role,
           bio: `${currentUser.name} creates accessible, multi-format courses on LearnAble.`,
           avatarInitials: currentUser.avatarInitials,
-          avatarColor: '#783BFA',
+          avatarColor: '#6D28D2',
           rating: 4.9,
           studentsCount: 1200,
           coursesCount: 1,

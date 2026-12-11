@@ -89,7 +89,7 @@ export const MyLearningPage: React.FC = () => {
           <h1 style={{ fontFamily: 'var(--font-display)', margin: '0 0 0.4rem', fontSize: '2rem' }}>
             My Learning
           </h1>
-          <p style={{ margin: '0 0 1.5rem', color: '#c5b9dc' }}>
+          <p style={{ margin: '0 0 1.5rem', color: '#d1d7dc' }}>
             Welcome back, <strong>{currentUser?.name || 'Guest Learner'}</strong>. Track lesson completion, resume tutorials, and unlock certificates.
           </p>
 
@@ -202,7 +202,7 @@ export const MyLearningPage: React.FC = () => {
                     alt={`${course.title} thumbnail`}
                     style={{ width: 168, height: 96, objectFit: 'cover', borderRadius: '8px', flexShrink: 0 }}
                     onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = '/images/fallback-course.svg';
+                      (e.currentTarget as HTMLImageElement).src = '/images/fallback-course.jpg';
                     }}
                   />
 

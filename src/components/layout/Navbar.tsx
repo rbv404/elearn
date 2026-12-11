@@ -122,17 +122,18 @@ export const Navbar: React.FC = () => {
           <span>LearnAble</span>
         </Link>
 
-        {/* Categories Dropdown */}
+        {/* Marketplace Left Nav */}
         <div ref={catMenuRef} style={{ position: 'relative' }} className="desktop-only">
           <button
             type="button"
-            className="btn btn-ghost btn-sm"
+            className="nav-link-item"
+            style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}
             aria-expanded={catMenuOpen}
             aria-haspopup="menu"
             onClick={() => setCatMenuOpen((prev) => !prev)}
           >
             Categories
-            <ChevronDown size={15} aria-hidden="true" />
+            <ChevronDown size={14} aria-hidden="true" />
           </button>
           {catMenuOpen && (
             <div
@@ -167,6 +168,10 @@ export const Navbar: React.FC = () => {
           )}
         </div>
 
+        <NavLink to="/courses" className="nav-link-item desktop-only">
+          Explore
+        </NavLink>
+
         {/* Live Search */}
         <form
           onSubmit={handleSearchSubmit}
@@ -179,7 +184,7 @@ export const Navbar: React.FC = () => {
             ref={searchInputRef}
             type="search"
             className="nav-search-input"
-            placeholder="Search courses, YouTube lessons... (press /)"
+            placeholder="Search courses, skills, or lectures... (press /)"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -228,20 +233,14 @@ export const Navbar: React.FC = () => {
 
         {/* Primary Desktop Links */}
         <nav className="nav-links desktop-only" aria-label="Main navigation">
-          <NavLink to="/" end className="nav-link-item">
-            Home
-          </NavLink>
-          <NavLink to="/courses" className="nav-link-item">
-            Explore Courses
-          </NavLink>
-          <NavLink to="/my-learning" className="nav-link-item">
-            My Learning
-          </NavLink>
           <NavLink to="/pricing" className="nav-link-item">
             Plans
           </NavLink>
-          <NavLink to="/feedback" className="nav-link-item">
-            Feedback
+          <NavLink to="/instructor" className="nav-link-item">
+            Teach on LearnAble
+          </NavLink>
+          <NavLink to="/my-learning" className="nav-link-item">
+            My Learning
           </NavLink>
         </nav>
 
@@ -249,13 +248,13 @@ export const Navbar: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', marginLeft: 'auto' }}>
           <button
             type="button"
-            className="btn btn-outline-brand btn-sm"
+            className="btn btn-secondary btn-sm desktop-only"
             onClick={toggleDrawer}
             aria-label="Open Accessibility Settings Suite (Alt + A)"
             title="Accessibility Centre (Alt + A)"
           >
-            <Accessibility size={16} aria-hidden="true" />
-            <span className="desktop-only">Accessibility</span>
+            <Accessibility size={15} aria-hidden="true" />
+            <span>Accessibility</span>
           </button>
 
           <button
@@ -265,7 +264,7 @@ export const Navbar: React.FC = () => {
             aria-label={isLightMode ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
             title={isLightMode ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
           >
-            {isLightMode ? <Moon size={19} /> : <Sun size={19} />}
+            {isLightMode ? <Moon size={18} /> : <Sun size={18} />}
           </button>
 
           <Link
@@ -274,7 +273,7 @@ export const Navbar: React.FC = () => {
             aria-label={`Wishlist (${wishlist.length} saved courses)`}
             title="Wishlist"
           >
-            <Heart size={19} />
+            <Heart size={18} />
             {wishlist.length > 0 && <span className="count-pill">{wishlist.length}</span>}
           </Link>
 
@@ -284,7 +283,7 @@ export const Navbar: React.FC = () => {
             aria-label={`Shopping Cart (${cart.length} courses)`}
             title="Shopping Cart"
           >
-            <ShoppingCart size={19} />
+            <ShoppingCart size={18} />
             {cart.length > 0 && <span className="count-pill">{cart.length}</span>}
           </Link>
 

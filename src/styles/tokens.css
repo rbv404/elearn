@@ -1,110 +1,134 @@
 /* ==========================================================================
-   LearnAble Design System Tokens — Dark Mode First (#100D20 / #783BFA)
+   LearnAble Design System Tokens — Commercial Marketplace (Light First + Charcoal Dark)
    ========================================================================== */
 
 :root {
-  /* Fonts */
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  --font-serif: 'Source Serif 4', Georgia, serif;
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, Cambria, serif;
   --font-accessible: 'Atkinson Hyperlegible', 'Inter', sans-serif;
 
-  /* Default Dark Mode First Palette */
-  --bg-page: #100d20;
-  --bg-subtle: #19142f;
-  --bg-elevated: #211b39;
-  --bg-dark-hero: #140f28;
-  --bg-dark-elevated: #261f42;
-  --bg-accent-soft: rgba(120, 59, 250, 0.22);
-  --bg-success-soft: rgba(34, 197, 94, 0.16);
-  --bg-warning-soft: rgba(245, 158, 11, 0.18);
-  --bg-danger-soft: rgba(239, 68, 68, 0.18);
+  /* Default Light Mode — Clean Commercial E-Learning Marketplace */
+  --bg-page: #ffffff;
+  --bg-subtle: #f7f9fa;
+  --bg-elevated: #ffffff;
+  --bg-dark-hero: #1c1d1f;
+  --bg-dark-elevated: #2d2f31;
+  --bg-accent-soft: #f5f0ff;
+  --bg-success-soft: #ecfdf3;
+  --bg-warning-soft: #fef9e7;
+  --bg-danger-soft: #fef2f2;
 
-  --text-primary: #ffffff;
-  --text-secondary: #c5b9dc;
-  --text-muted: #a699c6;
+  --text-primary: #1c1d1f;
+  --text-secondary: #2d2f31;
+  --text-muted: #6a6f73;
+  --text-inverse: #ffffff;
+  --text-success: #166534;
+  --text-warning: #92400e;
+  --text-danger: #b91c1c;
+
+  /* Restrained Violet Brand Accent (CTAs, links, active states only) */
+  --brand-primary: #6d28d2;
+  --brand-primary-hover: #5624d0;
+  --brand-vibrant: #6d28d2;
+  --brand-gradient: #6d28d2;
+  --brand-gold: #b4690e;
+  --brand-star: #b4690e;
+
+  --badge-bestseller-bg: #eceb98;
+  --badge-bestseller-text: #3d3c0a;
+  --badge-a11y-bg: #dcfce7;
+  --badge-a11y-text: #14532d;
+
+  --border-subtle: #d1d7dc;
+  --border-strong: #6a6f73;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.14);
+
+  --focus-color: #6d28d2;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 5px var(--focus-color);
+
+  /* Crisp rectangular marketplace proportions */
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-pill: 9999px;
+
+  --letter-spacing-base: 0;
+  --line-height-base: 1.5;
+}
+
+/* Charcoal Dark Mode (Neutral Slate — never overly purple) */
+html[data-theme='dark'] {
+  --bg-page: #1c1d1f;
+  --bg-subtle: #232528;
+  --bg-elevated: #2d2f31;
+  --bg-dark-hero: #141517;
+  --bg-dark-elevated: #232528;
+  --bg-accent-soft: rgba(164, 53, 240, 0.14);
+  --bg-success-soft: rgba(34, 197, 94, 0.16);
+  --bg-warning-soft: rgba(245, 158, 11, 0.16);
+  --bg-danger-soft: rgba(239, 68, 68, 0.16);
+
+  --text-primary: #f7f9fa;
+  --text-secondary: #d1d7dc;
+  --text-muted: #9da3a7;
   --text-inverse: #ffffff;
   --text-success: #4ade80;
   --text-warning: #fbbf24;
   --text-danger: #f87171;
 
-  --brand-primary: #783bfa;
-  --brand-primary-hover: #6428e6;
-  --brand-vibrant: #9d55ff;
-  --brand-gradient: linear-gradient(135deg, #783bfa 0%, #9d55ff 100%);
-  --brand-gold: #fbbf24;
-  --brand-star: #fbbf24;
+  --brand-primary: #873eff;
+  --brand-primary-hover: #7327eb;
+  --brand-vibrant: #c084fc;
+  --brand-gradient: #873eff;
+  --brand-gold: #f3ca8c;
+  --brand-star: #f3ca8c;
 
-  --badge-bestseller-bg: rgba(251, 191, 36, 0.2);
-  --badge-bestseller-text: #fde68a;
-  --badge-a11y-bg: rgba(34, 197, 94, 0.18);
+  --badge-bestseller-bg: #f3ca8c;
+  --badge-bestseller-text: #1c1d1f;
+  --badge-a11y-bg: rgba(34, 197, 94, 0.2);
   --badge-a11y-text: #86efac;
 
-  --border-subtle: #322a54;
-  --border-strong: #534685;
-  --shadow-sm: 0 2px 10px rgba(6, 4, 15, 0.45);
-  --shadow-md: 0 8px 24px rgba(6, 4, 15, 0.55);
-  --shadow-lg: 0 18px 42px rgba(6, 4, 15, 0.72);
+  --border-subtle: #3e4143;
+  --border-strong: #6a6f73;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.52);
 
-  --focus-color: #b78bfa;
-  --focus-ring: 0 0 0 3px #100d20, 0 0 0 6px var(--focus-color);
-
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 9999px;
-
-  --letter-spacing-base: 0;
-  --line-height-base: 1.55;
+  --focus-color: #c084fc;
+  --focus-ring: 0 0 0 2px #1c1d1f, 0 0 0 5px var(--focus-color);
 }
 
-/* Complete Light Mode */
+/* Explicit light override for toggle symmetry */
 html[data-theme='light'] {
-  --bg-page: #f8f7fc;
-  --bg-subtle: #efecf8;
+  --bg-page: #ffffff;
+  --bg-subtle: #f7f9fa;
   --bg-elevated: #ffffff;
-  --bg-dark-hero: #19142f;
-  --bg-dark-elevated: #211b39;
-  --bg-accent-soft: #eee6ff;
-  --bg-success-soft: #dcfce7;
-  --bg-warning-soft: #fef3c7;
-  --bg-danger-soft: #fee2e2;
-
-  --text-primary: #140f28;
-  --text-secondary: #372d59;
-  --text-muted: #5b517d;
-  --text-inverse: #ffffff;
-  --text-success: #15803d;
-  --text-warning: #b45309;
-  --text-danger: #b91c1c;
-
-  --brand-primary: #6c2ef2;
-  --brand-primary-hover: #561cd6;
-  --brand-vibrant: #9d55ff;
-  --brand-gold: #b45309;
-  --brand-star: #d97706;
-  --badge-bestseller-bg: #fef08a;
-  --badge-bestseller-text: #713f12;
-  --badge-a11y-bg: #dcfce7;
-  --badge-a11y-text: #166534;
-
-  --border-subtle: #dbd4ee;
-  --border-strong: #8779b5;
-  --shadow-sm: 0 2px 8px rgba(20, 15, 40, 0.06);
-  --shadow-md: 0 6px 20px rgba(20, 15, 40, 0.1);
-  --shadow-lg: 0 14px 36px rgba(20, 15, 40, 0.15);
-
-  --focus-color: #6c2ef2;
-  --focus-ring: 0 0 0 3px #ffffff, 0 0 0 6px var(--focus-color);
+  --bg-dark-hero: #1c1d1f;
+  --bg-dark-elevated: #2d2f31;
+  --bg-accent-soft: #f5f0ff;
+  --text-primary: #1c1d1f;
+  --text-secondary: #2d2f31;
+  --text-muted: #6a6f73;
+  --brand-primary: #6d28d2;
+  --brand-primary-hover: #5624d0;
+  --brand-vibrant: #6d28d2;
+  --brand-gradient: #6d28d2;
+  --brand-star: #b4690e;
+  --border-subtle: #d1d7dc;
+  --border-strong: #6a6f73;
 }
 
 /* High Contrast Mode (WCAG AAA) */
 html[data-theme='high-contrast'] {
   --bg-page: #000000;
-  --bg-subtle: #0a0a0e;
-  --bg-elevated: #111116;
+  --bg-subtle: #0a0a0c;
+  --bg-elevated: #121215;
   --bg-dark-hero: #000000;
-  --bg-dark-elevated: #141418;
+  --bg-dark-elevated: #121215;
   --bg-accent-soft: #262200;
   --bg-success-soft: #00291c;
   --bg-warning-soft: #292200;
@@ -120,7 +144,8 @@ html[data-theme='high-contrast'] {
 
   --brand-primary: #ffeb3b;
   --brand-primary-hover: #fff176;
-  --brand-vibrant: #80d8ff;
+  --brand-vibrant: #ffeb3b;
+  --brand-gradient: #ffeb3b;
   --brand-gold: #ffeb3b;
   --brand-star: #ffeb3b;
   --badge-bestseller-bg: #ffeb3b;
@@ -145,7 +170,7 @@ html[data-theme='dyslexia-warm'] {
   --bg-elevated: #fffaf0;
   --bg-dark-hero: #2b2720;
   --bg-dark-elevated: #3a342b;
-  --bg-accent-soft: #ece3fa;
+  --bg-accent-soft: #efe7f9;
   --bg-success-soft: #dff2eb;
   --bg-warning-soft: #f9ebc2;
   --bg-danger-soft: #fbe4e4;
@@ -160,6 +185,9 @@ html[data-theme='dyslexia-warm'] {
 
   --brand-primary: #5b25d4;
   --brand-primary-hover: #471aa8;
+  --brand-vibrant: #5b25d4;
+  --brand-gradient: #5b25d4;
+  --brand-star: #b4690e;
   --badge-bestseller-bg: #f6e08b;
   --badge-bestseller-text: #3b2d06;
   --badge-a11y-bg: #cbece0;
@@ -167,12 +195,12 @@ html[data-theme='dyslexia-warm'] {
 
   --border-subtle: #d5c7a9;
   --border-strong: #80735b;
-  --shadow-sm: 0 2px 6px rgba(31, 27, 22, 0.06);
-  --shadow-md: 0 6px 18px rgba(31, 27, 22, 0.1);
-  --shadow-lg: 0 12px 28px rgba(31, 27, 22, 0.14);
+  --shadow-sm: 0 1px 4px rgba(31, 27, 22, 0.06);
+  --shadow-md: 0 4px 12px rgba(31, 27, 22, 0.08);
+  --shadow-lg: 0 10px 24px rgba(31, 27, 22, 0.12);
 
   --focus-color: #5b25d4;
-  --focus-ring: 0 0 0 3px #fdf6e3, 0 0 0 6px #5b25d4;
+  --focus-ring: 0 0 0 2px #fdf6e3, 0 0 0 5px #5b25d4;
 }
 
 /* Font Scaling */
@@ -197,13 +225,13 @@ html[data-line-spacing='compact'] {
   --line-height-base: 1.35;
 }
 html[data-line-spacing='normal'] {
-  --line-height-base: 1.55;
+  --line-height-base: 1.5;
 }
 html[data-line-spacing='relaxed'] {
-  --line-height-base: 1.75;
+  --line-height-base: 1.72;
 }
 html[data-line-spacing='spacious'] {
-  --line-height-base: 1.95;
+  --line-height-base: 1.92;
 }
 
 /* Dyslexia-Friendly Typography */

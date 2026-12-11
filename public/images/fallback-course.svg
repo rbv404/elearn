@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225">
-    <rect width="400" height="225" fill="#19142F"/>
-    <rect x="24" y="24" width="352" height="177" rx="14" fill="#211B39" stroke="#783BFA" stroke-width="2"/>
-    <text x="200" y="110" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="22">LearnAble Course</text>
-    <text x="200" y="138" text-anchor="middle" fill="#C5B9DC" font-family="system-ui, sans-serif" font-size="13">Accessible Education Without Limits</text>
-  </svg>

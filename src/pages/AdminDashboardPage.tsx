@@ -78,7 +78,7 @@ export const AdminDashboardPage: React.FC = () => {
       <div className="grid-4" style={{ marginBottom: '2rem' }}>
         {[
           { label: 'Total Students', value: totalStudents, icon: <Users size={18} color="#38bdf8" /> },
-          { label: 'Total Instructors', value: totalInstructors, icon: <BookOpen size={18} color="#9d55ff" /> },
+          { label: 'Total Instructors', value: totalInstructors, icon: <BookOpen size={18} color="var(--brand-primary)" /> },
           { label: 'Total Courses', value: allCoursesIncludingDrafts.length, icon: <BookOpen size={18} color="#4ade80" /> },
           { label: 'Total Enrollments', value: totalEnrollmentsCount, icon: <Accessibility size={18} color="#fbbf24" /> },
         ].map((stat) => (

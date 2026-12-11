@@ -46,7 +46,7 @@ export const CourseDetailPage: React.FC = () => {
   const [previewLessonId, setPreviewLessonId] = useState<string | null>(null);
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
-  const [imgSrc, setImgSrc] = useState(course?.thumbnailUrl || '/images/fallback-course.svg');
+  const [imgSrc, setImgSrc] = useState(course?.thumbnailUrl || '/images/fallback-course.jpg');
 
   const allLessons = useMemo(() => (course ? getAllLessonsForCourse(course) : []), [course]);
 
@@ -108,7 +108,7 @@ export const CourseDetailPage: React.FC = () => {
     <div className="page-shell">
       <section className="course-hero-dark">
         <div className="container">
-          <nav aria-label="Breadcrumb" style={{ marginBottom: '1rem', fontSize: '0.86rem', color: '#c5b9dc' }}>
+          <nav aria-label="Breadcrumb" style={{ marginBottom: '1rem', fontSize: '0.86rem', color: '#d1d7dc' }}>
             <Link to="/courses" style={{ textDecoration: 'underline' }}>
               Courses
             </Link>
@@ -136,17 +136,17 @@ export const CourseDetailPage: React.FC = () => {
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3vw, 2.35rem)', margin: '0 0 0.75rem', lineHeight: 1.2 }}>
               {course.title}
             </h1>
-            <p style={{ fontSize: '1.08rem', color: '#e6dff5', margin: '0 0 1rem' }}>{course.subtitle}</p>
+            <p style={{ fontSize: '1.08rem', color: '#e5e7eb', margin: '0 0 1rem' }}>{course.subtitle}</p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem', fontSize: '0.9rem', marginBottom: '0.85rem' }}>
               <StarRating rating={course.rating} reviewCount={course.reviewCount} lightText />
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#c5b9dc' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#d1d7dc' }}>
                 <Users size={15} aria-hidden="true" />
                 {course.studentsEnrolled.toLocaleString()} students
               </span>
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', fontSize: '0.86rem', color: '#c5b9dc' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', fontSize: '0.86rem', color: '#d1d7dc' }}>
               <span>
                 Created by <strong style={{ color: '#ffffff' }}>{course.instructor.name}</strong>
               </span>
@@ -321,24 +321,32 @@ export const CourseDetailPage: React.FC = () => {
               Instructor Profile
             </h2>
             <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', flexWrap: 'wrap' }}>
-              <div
-                style={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: '50%',
-                  background: course.instructor.avatarColor,
-                  color: '#ffffff',
-                  fontSize: '1.25rem',
-                  fontWeight: 800,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
-                aria-hidden="true"
-              >
-                {course.instructor.avatarInitials}
-              </div>
+              {course.instructor.avatarUrl ? (
+                <img
+                  src={course.instructor.avatarUrl}
+                  alt={course.instructor.name}
+                  style={{ width: 68, height: 68, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+                />
+              ) : (
+                <div
+                  style={{
+                    width: 64,
+                    height: 64,
+                    borderRadius: '50%',
+                    background: course.instructor.avatarColor,
+                    color: '#ffffff',
+                    fontSize: '1.25rem',
+                    fontWeight: 800,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                  aria-hidden="true"
+                >
+                  {course.instructor.avatarInitials}
+                </div>
+              )}
               <div style={{ flex: 1, minWidth: 220 }}>
                 <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--brand-vibrant)' }}>{course.instructor.name}</h3>
                 <div style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
@@ -418,7 +426,7 @@ export const CourseDetailPage: React.FC = () => {
               src={imgSrc}
               alt={`${course.title} banner`}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              onError={() => setImgSrc('/images/fallback-course.svg')}
+              onError={() => setImgSrc('/images/fallback-course.jpg')}
             />
             <button
               type="button"
